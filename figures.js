@@ -43,16 +43,16 @@ const svg=k=>{const d=F[k];return `<svg viewBox="0 0 120 96" role="img" aria-lab
 /* Each exercise: [figure, name, reps by phase (3), how, why, tags]
    Phases: 0 = Weeks 1-2, 1 = Weeks 3-5, 2 = Weeks 6-8 */
 const SESS={
- swim:{t:'Swim',when:'Monday · 45 min',tip:'Count in metres. In a 25 m pool, 50 m is 2 lengths. Rest on the wall for the time shown. Stop and rest if you get tired. An adult watches every swim. Test weeks: the 200 m test replaces the main set.',x:[
+ swim:{t:'Swim',when:'Monday · 45 min',tip:'Count in metres. The home pool is 8 m, so one length is 8 m. 25 m is about 3 lengths, 50 m about 6 and 100 m about 12. Rest on the wall for the time shown. Stop and rest if you get tired. Someone must be home and know you are swimming. Test weeks: the 200 m test (25 lengths) replaces the main set. Turns slow you down in a small pool, so only compare test times with your own.',x:[
   ['swim','Easy swim warm-up',['150 m','200 m','200 m'],'Swim freestyle (front crawl), nice and relaxed. Any stroke is fine if you need a break.','Warms up your shoulders and settles your breathing.','swim'],
   ['kick','Kick with a board',['4 × 25 m','6 × 25 m','6 × 25 m'],'Hold the board out in front. Kick with straight legs and pointed toes. Small, fast kicks from the hips. Rest 20 seconds between each.','Strong legs keep you flat on top of the water.','swim'],
   ['catchup','Catch-up drill',['4 × 50 m','4 × 50 m','6 × 50 m'],'Freestyle, but one arm waits out front until the other hand touches it. Then swap. Breathe to both sides. Rest 20 seconds.','Slows you down so your stroke gets smooth and long.','swim skill'],
   ['swim','Main set',['6 × 50 m','8 × 50 m','5 × 100 m'],'Swim freestyle at a pace you could hold in a race. Rest 20 seconds on the wall after each one. Try to swim every one in about the same time.','Builds the fitness for the swim leg.','swim'],
   ['sight','Sighting practice',['4 × 25 m','4 × 25 m','6 × 25 m'],'Freestyle. Every 4th stroke, lift your eyes forward for a quick look, then face back in. Pick a spot on the far wall.','In open water there is no black line. You need to see where you are going.','swim skill']]},
- run:{t:'Run and strength',when:'Wednesday · 45 min',tip:'Easy means you can talk in full sentences. Do the strength moves as rounds if you like: one set of each, then go round again. Good form beats extra reps. Stop a set when your form gets messy. Test weeks: the 3 km test replaces the easy run.',x:[
+ run:{t:'Run and strength',when:'Wednesday · 45 min',tip:'Easy means you can talk in full sentences. Treadmill is fine for the easy run on hot or wet days. Do the strength moves as rounds if you like: one set of each, then go round again. Good form beats extra reps. Stop a set when your form gets messy. Test weeks: the 3 km test replaces the easy run.',x:[
   ['jog','Easy run',['12 min','16 min','20 min'],'Run at a pace where you can chat. Flat route, park or footpath. Walk if you need to.','Builds your aerobic base. This is the engine for all three sports.','run'],
   ['sprint','Strides',['4 × 20 s fast','5 × 20 s fast','6 × 20 s fast'],'Run fast but relaxed for 20 seconds. Walk back for 40 seconds. Tall body, quick feet. Not an all-out sprint.','Teaches quick, smooth running.','run'],
-  ['squat','Squats',['2 × 10','3 × 12','3 × 15'],'Feet shoulder-width apart. Sit back and down like sitting on a chair, then stand up. Knees follow your toes.','Strong legs for biking and running.','strength'],
+  ['squat','Squats',['2 × 10','3 × 12','3 × 15'],'Feet shoulder-width apart. Sit back and down like sitting on a chair, then stand up. Knees follow your toes. Weeks 6 to 8: hold a light dumbbell at your chest if it feels easy.','Strong legs for biking and running.','strength'],
   ['lunge','Lunges',['2 × 8 each leg','2 × 10 each leg','3 × 10 each leg'],'Big step forward. Back knee goes down towards the floor. Push back up. Keep your body tall.','Balance and leg strength, one leg at a time.','strength'],
   ['bridgeLeg','Single-leg bridge',['2 × 8 each','3 × 8 each','3 × 10 each'],'Lie on your back. One foot on the floor, the other leg straight. Push your hips up high. Pause for 1 second.','Strong bum and hamstrings. These power your run and your pedals.','strength'],
   ['plank','Plank',['3 × 20 s','3 × 30 s','3 × 40 s'],'On your forearms and toes. Body in one straight line. Squeeze your tummy. Do not let your hips sag.','A strong middle keeps you tall and efficient in all three sports.','strength'],
@@ -85,12 +85,12 @@ const TRAVEL={
   ['arch','Swimmer Y raises',['2 × 8','3 × 8','3 × 10'],'Lie face down, arms forward in a Y. Lift arms and chest a little. Hold 2 seconds.','Healthy shoulders.','strength swim'],
   ['plank','Plank',['3 × 20 s','3 × 30 s','3 × 30 s'],'Forearms and toes. Straight line from head to heels.','A strong middle.','strength'],
   ['squat','Squats',['2 × 10','3 × 12','3 × 15'],'Sit back and down, then stand up.','Leg strength.','strength']]},
- run:{t:'Run day: 20 min version',tip:'Any safe place works: park, footpath or a hotel gym. Warm up first.',x:[
+ run:{t:'Run day: 20 min version',tip:'Any safe place works: park, footpath, a hotel gym or the home treadmill. Warm up first.',x:[
   ['jog','Easy run',['10 min','12 min','15 min'],'Easy pace where you can chat.','Keeps your aerobic base ticking.','run'],
   ['squat','Squat jumps',['2 × 6','3 × 6','3 × 8'],'Squat down, jump up, land soft.','Springy legs.','strength'],
   ['lunge','Lunges',['2 × 8 each','2 × 10 each','3 × 10 each'],'Big step forward, back knee towards the floor.','Leg strength.','strength'],
   ['plank','Plank',['3 × 20 s','3 × 30 s','3 × 30 s'],'Straight line from head to heels.','A strong middle.','strength']]},
- bike:{t:'Bike day: 20 min no-bike version',tip:'No bike, or the roads are wet or too hot? Do this instead. Warm up first.',x:[
+ bike:{t:'Bike day: 20 min no-bike version',tip:'No bike, or the roads are wet or too hot? Do this instead. The treadmill works for the run-walk. Warm up first.',x:[
   ['jog','Run-walk',['6 × (1 min run, 1 min walk)','6 × (2 min run, 1 min walk)','5 × (3 min run, 1 min walk)'],'Easy run for the time shown, then walk.','Keeps your legs and lungs working.','run bike'],
   ['calf','Calf raises',['2 × 10 each','3 × 12 each','3 × 15 each'],'Hold a wall. Rise up on one foot, lower slowly.','Strong calves and ankles.','strength'],
   ['squat','Squat jumps',['2 × 6','3 × 6','3 × 8'],'Squat down, jump up, land soft.','Pedal power.','strength bike'],

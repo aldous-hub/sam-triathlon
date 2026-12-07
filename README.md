@@ -1,6 +1,6 @@
 # Sam Tri
 
-Sam's 8 week triathlon training app (14 Dec 2026 to 7 Feb 2027).
+Sam's 8 week triathlon training app (7 Dec 2026 to 31 Jan 2027).
 A home-screen web app: tick off each exercise, earn badges, keep a streak.
 Every tick can be logged to a private Google Sheet.
 

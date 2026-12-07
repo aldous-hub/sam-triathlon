@@ -1,8 +1,8 @@
 {
 /* ---------- setup ---------- */
-const START = new Date(2026, 11, 14);            // Monday 14 Dec 2026. Change this line to move the whole program.
+const START = new Date(2026, 11, 7);             // Monday 7 Dec 2026. Change this line to move the whole program.
 const DAY = 864e5, WEEKS = 8;
-const HOLS = [1, 2];                             // weeks 2 and 3 (Christmas, New Year): chip only, the 20 min switch is always there
+const HOLS = [2, 3];                             // weeks 3 and 4 (Christmas, New Year): chip only, the 20 min switch is always there
 const OW = [4, 6];                               // weeks 5 and 7: swim main set can be an open water swim
 const TOTAL = WEEKS * 4;
 const SLOTS = [
