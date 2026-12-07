@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sam Tri: printable plan</title>
+<style>
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000;font:10pt/1.35 Arial,Helvetica,sans-serif}
+body{max-width:186mm;margin:0 auto;padding:8px}
+h1{font-size:22pt;margin:0 0 2mm;letter-spacing:.01em}
+h2{font-size:13pt;margin:5mm 0 1.5mm;border-bottom:2px solid #000;padding-bottom:1mm;break-after:avoid}
+h3{font-size:10.5pt;margin:3mm 0 1mm}
+p{margin:1mm 0}
+ul,ol{margin:1mm 0;padding-left:5mm}
+li{margin:.4mm 0}
+table{width:100%;border-collapse:collapse;margin:1.5mm 0 3mm;break-inside:auto}
+tr{break-inside:avoid}
+th,td{border:1px solid #000;padding:1.2mm 1.6mm;text-align:left;vertical-align:top;font-size:9pt}
+th{background:#ddd;font-weight:700}
+td small{display:block;font-size:7.8pt;color:#222;margin-top:.4mm}
+.box{display:inline-block;width:4.2mm;height:4.2mm;border:1.2px solid #000;vertical-align:middle}
+.c{text-align:center}
+.nb,#sessions>div,#stretch{break-inside:avoid}
+.pb{break-before:page}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:2mm}
+.rules li{margin:.8mm 0}
+.noprint{margin:6px 0 10px;padding:8px 10px;border:1px dashed #666;font:13px system-ui}
+@media print{.noprint{display:none}}
+</style>
+</head>
+<body>
+<p class="noprint">This is the printable plan. Print it on A4, black and white. <a href="index.html">Back to the app</a></p>
+<div class="top"><div><h1>Sam's triathlon plan</h1><div>8 weeks · 4 sessions a week · about 45 minutes each</div></div><div style="text-align:right">Start: Monday 14 December 2026<br>Finish: Sunday 7 February 2027</div></div>
+
+<h2>The week</h2>
+<table>
+<tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr>
+<tr class="c"><td><b>Swim</b></td><td>Rest</td><td><b>Run and strength</b></td><td>Rest</td><td><b>Bike</b></td><td><b>Brick and transitions</b></td><td>Rest</td></tr>
+</table>
+<p><b>Weeks 1 to 2: Base.</b> Easy and smooth. Learn the skills. <b>Weeks 3 to 5: Build.</b> A little longer, a little more work. <b>Weeks 6 to 8: Sharpen.</b> The longest sessions and quicker transitions.</p>
+<p>Every session: 3 minute warm-up first, 5 minute stretches last. Tick each box as you go. Weeks 1 and 8 have a test day. Weeks 5 and 7: the swim main set can be an open water swim, only with an adult watching.</p>
+
+<h2>Golden rules</h2>
+<ul class="rules">
+<li><b>Never swim alone.</b> An adult watches every pool swim.</li>
+<li><b>Open water:</b> an adult on shore, a buddy in the water. Patrolled beach, between the flags. Bright cap and a tow float. Never dive into shallow or unknown water.</li>
+<li><b>Helmet every ride.</b> On and buckled before you touch the bike. No headphones.</li>
+<li><b>Road rules.</b> Bike paths and quiet streets. Hand signals. Tell an adult your route and return time. Ride with a buddy or an adult.</li>
+<li><b>Over 30°C:</b> train before 10 am or after 6 pm, or do the 20 minute version. Hat, sunscreen, water.</li>
+<li><b>Sore is fine. Sharp is not.</b> Sharp pain means stop and tell an adult.</li>
+<li><b>Sleep 8 to 10 hours.</b> Eat a proper meal or snack after training.</li>
+</ul>
+
+<div id="sessions"></div>
+
+<h2>Away or bad weather: 20 minute versions</h2>
+<p>No pool, bike or gear needed. Do the warm-up first and the first 3 stretches last. It still counts as a done session.</p>
+<div id="travel"></div>
+
+<h2>Cool-down stretches (end of every session)</h2>
+<div id="stretch"></div>
+
+<h2 class="pb">Test day: Week 1 and Week 8</h2>
+<p>Done inside that week's swim, run and bike sessions after the warm-up. An adult times you.</p>
+<table class="nb">
+<tr><th>Test</th><th>How</th><th>Week 1</th><th>Week 8</th></tr>
+<tr><td><b>200 m swim</b></td><td>Freestyle, hard but steady. Time in m:ss.</td><td style="width:24mm"></td><td style="width:24mm"></td></tr>
+<tr><td><b>5 km bike</b></td><td>Flat path or quiet street. Helmet on. Time in m:ss.</td><td></td><td></td></tr>
+<tr><td><b>3 km run</b></td><td>Flat route, as fast as you can keep steady. Time in m:ss.</td><td></td><td></td></tr>
+<tr><td><b>Plank hold</b></td><td>Good form. Seconds.</td><td></td><td></td></tr>
+</table>
+
+<h2 class="nb">Week tracker</h2>
+<table class="nb" id="tracker"></table>
+
+<script src="figures.js"></script>
+<script>
+const P=['Wk 1 to 2','Wk 3 to 5','Wk 6 to 8'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tbl=(sess,withHow)=>`<table><tr><th style="width:5mm"></th><th>Exercise</th>${P.map(p=>`<th style="width:26mm">${p}</th>`).join('')}</tr>${sess.x.map(e=>`<tr><td class="c"><span class="box"></span></td><td><b>${esc(e[1])}</b>${withHow?`<small>${esc(e[3])}</small>`:''}</td>${e[2].map(r=>`<td>${esc(r)}</td>`).join('')}</tr>`).join('')}</table>`;
+const days={swim:'Monday',run:'Wednesday',bike:'Friday',brick:'Saturday'};
+document.getElementById('sessions').innerHTML=['swim','run','bike','brick'].map((k,i)=>{const s=SESS[k];return `<div><h2>${days[k]}: ${esc(s.t)}</h2><p><small>${esc(s.tip)}</small></p>${tbl(s,true)}</div>`}).join('');
+document.getElementById('travel').innerHTML=['swim','run','bike','brick'].map(k=>{const s=TRAVEL[k];return `<div class="nb"><h3>${days[k]}: ${esc(s.t)}</h3>${tbl(s,false)}</div>`}).join('');
+document.getElementById('stretch').innerHTML=tbl(SESS.stretch,true);
+let tr='<tr><th>Week</th><th>Mon swim</th><th>Wed run</th><th>Fri bike</th><th>Sat brick</th><th>Notes</th></tr>';
+for(let w=1;w<=8;w++)tr+=`<tr><td class="c"><b>${w}</b></td>${'<td class="c"><span class="box"></span></td>'.repeat(4)}<td style="width:50mm"></td></tr>`;
+document.getElementById('tracker').innerHTML=tr;
+</script>
+</body>
+</html>
